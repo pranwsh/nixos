@@ -61,16 +61,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1792182850,
-        "narHash": "sha256-SOvM8nj2wghU03lc7KyPe7VO54mgmauuGPqX5CfY624=",
+        "lastModified": 1792286931,
+        "narHash": "sha256-uN5eJy3Eo02bNSvGA2Zj187MvMILs/j499m20ezIOzU=",
         "owner": "pranwsh",
         "repo": "harness",
-        "rev": "cdd9b3b5b23f54b2fe809cafa48cae920377269c",
+        "rev": "db9755aa9733f16b9ff169d63ca416771f1c0f33",
         "type": "github"
       },
       "original": {
         "owner": "pranwsh",
-        "ref": "main",
+        "ref": "pull/5/head",
         "repo": "harness",
         "type": "github"
       }
@@ -179,16 +179,16 @@
     "router-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1792075929,
-        "narHash": "sha256-X/8BZRBpcIcNLt4i091/LaNxcMW7RIiAqH1jk+ODF9Y=",
+        "lastModified": 1792269373,
+        "narHash": "sha256-LXwbhSfD0Vq9GpLQNY/yI5J4zl21Al8b6cymvoNylNk=",
         "owner": "decolua",
         "repo": "9router",
-        "rev": "87a74e1bda3677193c6f71a7e2100c90311f0689",
+        "rev": "b4cd34c4883b7739edfa2a61575ab754279c2872",
         "type": "github"
       },
       "original": {
         "owner": "decolua",
-        "ref": "master",
+        "ref": "pull/4998/head",
         "repo": "9router",
         "type": "github"
       }

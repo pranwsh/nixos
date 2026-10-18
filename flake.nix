@@ -26,13 +26,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     harness = {
-      url = "github:pranwsh/harness/main";
+      url = "github:pranwsh/harness?ref=pull/5/head";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     router-src = {
-      url = "github:decolua/9router/master";
-      # url = "github:decolua/9router?ref=pull/4842/head";
+      # url = "github:decolua/9router/master";
+      url = "github:decolua/9router?ref=pull/4998/head";
       flake = false;
     };
   };
