@@ -19,23 +19,30 @@
 # Note: pywal's special.background/foreground are intentionally ignored —
 # background/foreground stay hand-set in default.nix; only the 16-color
 # palette comes from pywal.
-{ pkgs, wallpaper, backend ? "wal" }:
+{
+  pkgs,
+  wallpaper,
+  backend ? "haishoku",
+}:
 let
-  colorsFile = pkgs.runCommand "pywal-palette-colors.json" {
-    buildInputs = [
-      pkgs.pywal16
-      pkgs.imagemagick
-    ];
-  } ''
-    export HOME="$TMPDIR"
-    export XDG_CACHE_HOME="$TMPDIR/.cache"
-    export XDG_CONFIG_HOME="$TMPDIR/.config"
-    mkdir -p "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
-    # -n: don't set wallpaper, -s/-t/-e: skip terminal/tty/reload side effects,
-    # -q: quiet. Output lands in $XDG_CACHE_HOME/wal/colors.json.
-    wal -i ${wallpaper} -n -q -s -t -e --backend ${backend}
-    cp "$XDG_CACHE_HOME/wal/colors.json" "$out"
-  '';
+  colorsFile =
+    pkgs.runCommand "pywal-palette-colors.json"
+      {
+        buildInputs = [
+          pkgs.pywal16
+          pkgs.imagemagick
+        ];
+      }
+      ''
+        export HOME="$TMPDIR"
+        export XDG_CACHE_HOME="$TMPDIR/.cache"
+        export XDG_CONFIG_HOME="$TMPDIR/.config"
+        mkdir -p "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME"
+        # -n: don't set wallpaper, -s/-t/-e: skip terminal/tty/reload side effects,
+        # -q: quiet. Output lands in $XDG_CACHE_HOME/wal/colors.json.
+        wal -i ${wallpaper} -n -q -s -t -e --backend ${backend}
+        cp "$XDG_CACHE_HOME/wal/colors.json" "$out"
+      '';
   # readFile keeps the derivation's store context on the string, which
   # fromJSON rejects ("not allowed to refer to a store path"). Discard it:
   # the content is pure data (hex strings), and the wallpaper -> derivation
