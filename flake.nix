@@ -26,13 +26,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     harness = {
-      url = "github:pranwsh/harness?ref=pull/5/head";
+      url = "github:pranwsh/harness/hashline-hardening";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     router-src = {
       # url = "github:decolua/9router/master";
-      url = "github:decolua/9router?ref=pull/4998/head";
+      url = "github:zeusire/9router/master";
+      # url = "github:decolua/9router?ref=pull/5222/head";
       flake = false;
     };
   };
