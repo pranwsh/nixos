@@ -1,19 +1,26 @@
 -- langs/java.lua
--- Drop a file like this into langs/ for any language you want to add.
+local java_home = os.getenv("JAVA_HOME") -- set by `nix develop` / direnv
 
 return {
   lsp = {
     servers = {
       -- Binary comes from `jdt-language-server` (nixpkgs has no `jdtls` attr).
-      -- lspconfig already picks the root from pom.xml/gradlew/settings.gradle.
       jdtls = {
+        -- Plain Java has no pom.xml/gradlew, so also root on flake.nix/.git.
+        -- (Neovim 0.11+ vim.lsp.config style.)
+        root_markers = { "flake.nix", ".git", "pom.xml", "build.gradle", "gradlew" },
+
         settings = {
           java = {
             configuration = {
               updateBuildConfiguration = "automatic",
+              runtimes = java_home and {
+                { name = "JavaSE-25", path = java_home, default = true },
+              } or nil,
             },
             errors = {
-              incompleteClasspath = "error",
+              -- "error" is noisy without a build file; downgrade it
+              incompleteClasspath = "warning",
             },
           },
         },
@@ -23,7 +30,6 @@ return {
 
   lint = {
     linters_by_ft = {
-      -- Uses checkstyle's bundled /google_checks.xml, so no config file needed.
       java = { "checkstyle" },
     },
   },
