@@ -11,6 +11,8 @@ in {
     enable = true;
 
     settings = {
+      # Do not restore a cached maximized state in the tiling window manager.
+      remember_window_size = "no";
       enable_audio_bell = "no";
       background_opacity = lib.mkForce (toString theme.opacity);
       confirm_os_window_close = "0";
