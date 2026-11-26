@@ -110,7 +110,7 @@
       {
         _args = [
           (lib.generators.mkLuaInline ''mainMod .. " + L"'')
-          (lib.generators.mkLuaInline "hl.dsp.group.lock_active()")
+          (lib.generators.mkLuaInline "hl.dsp.group.lock()")
         ];
       }
     ];
