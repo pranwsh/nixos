@@ -5,7 +5,7 @@
 }:
 {
   boot = {
-    kernelPackages = pkgs.linuxPackages_zen;
+    kernelPackages = pkgs.linuxPackages_latest;
     kernelParams = [
       "quiet"
       "loglevel=3"
@@ -31,7 +31,6 @@
         "-T0"
       ];
       kernelModules = [ ];
-      systemd.enable = true;
     };
     loader = {
       timeout = 3;
