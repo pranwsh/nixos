@@ -9,7 +9,7 @@ modules/                 # system-level
   user-options.nix       # `my.user.{name,email,fullName,zenProfile}` — single source of truth
   core/                  # boot, nix, networking, fish, sops, zram, pam, location, nix-ld
   hardware/              # gpu, sound, tlp, bluetooth, usb
-  services/              # hyprland, searxng, 3proxy
+  services/              # hyprland, localsend, owly
 home/                    # home-manager (username/homedir forced from `osConfig.my.user`)
   core/                  # style/palette, fonts, scripts/nixify, bluetui, impala
   desktop/               # hyprland (lua config), wofi, gtk, xdg
@@ -26,7 +26,7 @@ secrets.yaml             # sops-nix + age encrypted API keys
 - **fast networking:** `iwd` + `systemd-networkd` + `systemd-resolved` (1.1.1.1/8.8.8.8, DNSSEC allow-downgrade), WiFi powersave off via udev, roaming thresholds, `irqbalance`.
 - **Laptop specific:** TLP performance-on-AC / powersave-on-BAT (BAT capped at 20%), PCIe/runtime PM, battery charge limits 40-80%, lid-to-suspend, AMD P-state + `amdgpu` VA-API.
 - **Secrets:** `sops-nix` with age (`nvidia/mistral/tokenrouter/inferx` keys, `0440`, user-owned).
-- **Self-hosted search:** local SearXNG on `127.0.0.1:8888` with local Redis, image proxy, POST-only, no limiter + 3proxy SOCKS on 1080.
+- **Harness web search:** Exa’s hosted MCP server via `mcp-remote` (anonymous, rate-limited; search queries are sent to Exa).
 - **Hyprland in Lua:** `configType = "lua"` with split `settings/windows/monitors/binds/groups/hyprpaper/hyprshot`. Central `style/palette` theme injects opacity/colors into Zen via generated `nix-colors.css`.
 - **Dev env:** no tools installed globally, per-language modules auto-pull LSP/linters (pyright/ruff, nixd/statix, lua-ls, gopls, clang-tools), Neovim Lua config symlinked verbatim, plus direnv/docker/kitty/fish/gh.
 
