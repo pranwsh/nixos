@@ -6,13 +6,13 @@
 
   hardware.enableRedistributableFirmware = true;
 
-  # RTL8852BE / rtw89 wedges: ping 8.8.8.8 -> Destination Host Unreachable,
-  # only reboot fixes, happens on multiple SSIDs => firmware/TX hang, not AP.
+  # RTL8852BE / rtw89 stability workarounds for prior driver wedges.
   boot.extraModprobeConfig = ''
     options rtw89_core disable_ps_mode=Y
     options rtw89_pci disable_aspm_l1=Y disable_aspm_l1ss=Y disable_clkreq=Y
   '';
 
+  # iwd handles Wi-Fi association; systemd-networkd handles IP configuration.
   networking.wireless.iwd = {
     enable = true;
     settings = {
@@ -37,7 +37,7 @@
     RestartSec = "5s";
   };
 
-  # No-reboot recovery helper: systemctl restart wifi-recover
+  # Manual recovery helper for a wedged rtw89 device: systemctl restart wifi-recover
   systemd.services.wifi-recover = {
     description = "Recover wedged rtw89 without reboot";
     path = with pkgs; [
@@ -71,20 +71,14 @@
     linkConfig.RequiredForOnline = "no";
   };
 
+  # Keep the wireless match narrow so it does not capture unrelated w* links.
   systemd.network.networks."25-wireless" = {
-    matchConfig.Name = "w*";
+    matchConfig.Name = "wl*";
     networkConfig = {
       DHCP = "yes";
       IPv6AcceptRA = true;
-      KeepConfiguration = "dynamic";
-      IgnoreCarrierLoss = true;
     };
-    dhcpV4Config = {
-      MaxAttempts = 6;
-      ClientIdentifier = "mac";
-      SendRelease = false;
-      UseDNS = true;
-    };
+    dhcpV4Config.UseDNS = true;
     linkConfig.RequiredForOnline = "no";
   };
 
