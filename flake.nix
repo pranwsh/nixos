@@ -7,7 +7,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    owly.url = "github:t4t5/owly";
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,7 +26,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     harness = {
-      url = "github:pranwsh/harness?ref=pull/9/head";
+      url = "github:pranwsh/harness?ref=pull/11/head";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
