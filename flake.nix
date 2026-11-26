@@ -21,6 +21,7 @@
       # not apply to the current unstable channel.
       inputs.nixpkgs.url = "github:NixOS/nixpkgs/8110df5ad7abf5d4c0f6fb0f8f978390e77f9685";
     };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -56,6 +57,7 @@
           ./hardware-configuration.nix
           ./hosts/nixos.nix
           sops-nix.nixosModules.sops
+          inputs.nix-flatpak.nixosModules.nix-flatpak
           home-manager.nixosModules.home-manager
           {
             home-manager = {
