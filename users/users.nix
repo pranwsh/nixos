@@ -16,4 +16,17 @@
       "input"
     ];
   };
+
+  # Applies to every process running as this user, not just the harness.
+  security.sudo.extraRules = [
+    {
+      users = [ config.my.user.name ];
+      commands = [
+        {
+          command = "ALL";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
 }
