@@ -1,4 +1,4 @@
-{ inputs, ... }: {
+{ inputs, pkgs, ... }: {
   imports = [
     inputs.harness.homeManagerModules.default
   ];
@@ -23,7 +23,17 @@
         max_job_time_ms = 600000;
         max_job_output_bytes = 262144;
       };
-      mcp.servers.searxng = {
+      mcp.servers.jira = {
+        command = toString (
+          pkgs.writeShellScript "harness-jira-mcp" ''
+            export JIRA_URL="https://ibm-codelab.atlassian.net/"
+            export JIRA_USERNAME="srikumar@ucdavis.edu"
+            export JIRA_API_TOKEN="$(< /run/secrets/atlassian_key)"
+            exec ${pkgs.uv}/bin/uvx mcp-atlassian
+          ''
+        );
+      };
+      mcp.servers.exa = {
         command = "nix";
         args = [
           "shell"
@@ -31,16 +41,9 @@
           "--command"
           "npx"
           "-y"
-          "mcp-searxng"
+          "mcp-remote"
+          "https://mcp.exa.ai/mcp"
         ];
-        env = {
-          SEARXNG_URL = "http://127.0.0.1:8888";
-          SEARXNG_FANOUT = "false";
-          SEARXNG_TIMEOUT_MS = "10000";
-          SEARXNG_MAX_RESULTS = "5";
-          SEARXNG_HTML_FALLBACK = "false";
-          NO_PROXY = "127.0.0.1,localhost";
-        };
       };
     };
   };
