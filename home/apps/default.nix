@@ -10,6 +10,6 @@
     ./wine.nix
     ./discord.nix
     ./yazi.nix
-    ./matcha.nix
+    ./en-croissant.nix
   ];
 }
